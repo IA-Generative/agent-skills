@@ -211,6 +211,7 @@ Ce qui change d'un agent à l'autre, et comment les skills d'ici s'en accommoden
 | `bug-investigate` | Force 2-3 hypothèses de cause + un plan B, puis un test rouge qui reproduit le bug, avant tout fix | Universelle |
 | `adr-new` | Rédige une ADR au format IA-Generative et tient l'index `docs/adr/README.md` | Universelle |
 | `controle-qualite-code` | Grille de revue du code — en particulier généré par IA — avec verdict motivé, plus un rituel d'hygiène qui mesure et dégonfle la dette | Universelle |
+| `relecture-croisee` | Fait contester un plan, une étude ou un morceau de code par GLM et DeepSeek (API Scaleway), via un script qui borne le raisonnement et refuse l'envoi d'un contenu sensible, puis exige une preuve pour retenir ou écarter chaque objection | Universelle (compte Scaleway) |
 | **Groupe `repo` — cycle de vie des dépôts** | | |
 | `repo-init` | Initialise un repo proprement : git, `.gitignore` durci, `private/` gitignoré, structure lisible, anti-leak local **bloquant** (pre-commit gitleaks) | Universelle |
 | `repo-cicd-cpin` | Pose une CI/CD sur un projet GitHub existant en **appelant** les workflows de [`dnum-mi/fabnum-cicd`](https://github.com/dnum-mi/fabnum-cicd) (PR, release, synchronisation du miroir GitLab CPiN), tag exact + Renovate — lecture seule par défaut, `--setup` pour écrire | Cloud Pi Native |
