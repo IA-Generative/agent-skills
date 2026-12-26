@@ -3,7 +3,7 @@
 Pose UNE question etroite a un modele de l'API Scaleway (compatible OpenAI) et ecrit sa reponse dans sortie.out,
 suivie d'une ligne JETONS (consommation, dont le raisonnement), de fin=stop ou fin=length, de l'heure et des
 fichiers envoyes.
-Modeles testes le 2026-12-20 : glm-5.3, deepseek-v4.1-flash-1214.
+Modeles testes : glm-5.3 et deepseek-v4.1-flash-1214 (2026-12-20), mistral-medium-3.5-128b (2026-12-26).
 Fichiers joints : seulement ceux nommes (aucun n'est joint de lui-meme), 10 000 caracteres au plus en tout.
 Avant l'envoi, la question et les joints sont filtres : courriel, adresse IP, chemin personnel, cle ou secret
 bloquent l'appel (sortie.out dit quel fichier et quelle ligne, sans recopier la valeur). Un nom de personne ne se
@@ -14,8 +14,9 @@ Code de sortie : 0 reponse ecrite (meme coupee), 1 refus avant l'envoi, 2 erreur
 import datetime, json, os, re, sys, time, urllib.error, urllib.request
 
 LIMITE_JOINTS = 10000
-# Plafond de jetons de sortie, raisonnement compris. GLM refuse la demande au-dela de 24 576.
-PLAFONDS = {"glm": 24576}
+# Plafond de jetons de sortie, raisonnement compris. Au-dela, l'API refuse la demande (HTTP 400) : 24 576 pour GLM,
+# 16 384 pour Mistral Medium (mesure le 2026-12-26).
+PLAFONDS = {"glm": 24576, "mistral-medium": 16384}
 # Consigne de l'utilisateur du 2026-12-20 : sans elle, GLM depensait tout son plafond a raisonner et rendait une
 # reponse vide. Les lignes « passe a l'action » et « diff » de la premiere version ont ete otees apres la relecture
 # croisee du skill (le modele n'a aucun outil et doit rendre une critique) ; la ligne qui borne le raisonnement reste.
@@ -119,4 +120,5 @@ def main():
     sys.exit(2)
 
 
-main()
+if __name__ == "__main__":
+  main()
