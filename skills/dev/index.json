@@ -27,6 +27,7 @@
       "name": "relecture-croisee",
       "files": [
         "SKILL.md",
+        "scripts/agent.py",
         "scripts/ask.py"
       ]
     }
